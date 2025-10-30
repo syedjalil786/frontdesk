@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Front Desk</title>
+
+    <!-- App config: your Supabase project values -->
+    <script>
+      window.__APP_CONFIG__ = {
+        SUPABASE_URL: "https://tealckiwvvzpwltakzbg.supabase.co",
+        SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlYWxja2l3dnZ6cHdsdGFremJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE1ODQ4NDYsImV4cCI6MjA3NzE2MDg0Nn0.IS9tTxxhJ5idqJ86OcwCK-Lrgw4N3tqgUII775_jW9U"
+      };
+    </script>
+
+    <!-- Create a global Supabase client via CDN -->
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+      const { SUPABASE_URL, SUPABASE_ANON_KEY } = window.__APP_CONFIG__;
+      window.__REAL_SUPABASE__ = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true },
+        realtime: { params: { eventsPerSecond: 5 } }
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

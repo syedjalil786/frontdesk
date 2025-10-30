@@ -1,0 +1,148 @@
+/* ===================== Minimal-Pro Design System ===================== */
+/* System font stack for a native app feel */
+:root { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji"; }
+
+/* ---- Design tokens (light defaults) ---- */
+:root,
+html[data-theme="light"],
+body[data-theme="light"],
+body.theme-light {
+  --bg:        #f7f7f8;   /* page */
+  --panel:     #ffffff;   /* cards, bars */
+  --text:      #0b1220;   /* primary text */
+  --muted:     #5b6472;   /* secondary text */
+  --border:    #e6e7eb;   /* strokes */
+  --primary:   #175fe6;   /* brand/action */
+  --focus:     2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  --ring:      0 0 0 3px color-mix(in oklab, var(--primary) 16%, transparent);
+
+  --space: 10px;          /* comfortable density */
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  color-scheme: light;
+}
+
+/* ---- Dark theme overrides ---- */
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.theme-dark {
+  --bg:        #0c0f14;
+  --panel:     #11161f;
+  --text:      #e9eef7;
+  --muted:     #a8b3c6;
+  --border:    #283144;
+  --primary:   #4b8cff;
+  --focus:     2px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  --ring:      0 0 0 3px color-mix(in oklab, var(--primary) 24%, transparent);
+
+  color-scheme: dark;
+}
+
+/* ---- Density ---- */
+html[data-density="compact"],
+body[data-density="compact"] { --space: 6px; }
+
+/* ===================== Base ===================== */
+html, body, #root { height: 100%; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Layout helpers used by your views */
+.container { padding: calc(var(--space) * 1.6); }
+.row { display: flex; align-items: center; gap: calc(var(--space) * .8); }
+.spread { justify-content: space-between; width: 100%; }
+.muted { color: var(--muted); }
+.mini { font-size: 12px; }
+.strong { font-weight: 700; }
+
+/* ===================== Surfaces ===================== */
+.card, .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space);
+  box-shadow: none; /* minimal look */
+}
+.view-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: calc(var(--space) * 1.2);
+}
+
+/* ===================== Inputs ===================== */
+/* Scope to text-like inputs only (so checkboxes/radios keep native UI) */
+.input,
+select,
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="url"] {
+  appearance: none;
+  width: 100%;
+  height: 38px;
+  padding: 0 calc(var(--space) * 1.1);
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--panel) 94%, var(--bg));
+  color: var(--text);
+  border-radius: var(--radius);
+  outline: none;
+}
+textarea, textarea.input { height: auto; min-height: 120px; padding: calc(var(--space) * 1.1); }
+.input:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus { outline: var(--focus); box-shadow: var(--ring); }
+
+/* Restore native look for checkboxes & radios */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  margin: 0;
+}
+
+/* ===================== Buttons ===================== */
+.btn, .button {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 38px; padding: 0 calc(var(--space) * 1.2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--panel) 92%, var(--bg));
+  color: var(--text);
+  font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: color-mix(in oklab, var(--panel) 88%, var(--bg)); }
+.btn:focus-visible { outline: var(--focus); box-shadow: var(--ring); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.ghost:hover { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* ===================== Top sections / nav can rely on tokens ===================== */
+nav a, .tn-link { color: var(--text); }
+
+/* ===================== Tables (if you have any) ===================== */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--space) * .9) calc(var(--space) * 1.1);
+}
+.table th { text-align: left; color: var(--muted); font-weight: 600; }
